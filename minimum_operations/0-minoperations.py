@@ -1,26 +1,30 @@
 #!/usr/bin/python3
+"""
+Main file for calculating minimum operations.
+"""
+
 
 def minOperations(n):
     """
     Calculates the fewest number of operations needed to result in
     exactly n H characters in the file.
+
+    Args:
+        n (int): The target number of characters.
+
+    Returns:
+        int: The minimum number of operations, or 0 if n is impossible.
     """
-    # If n is 1 or less, it is impossible to achieve or already there.
     if n <= 1:
         return 0
 
     operations = 0
-    factor = 2
+    divisor = 2
 
-    # We use prime factorization logic
     while n > 1:
-        # Check if 'factor' is a divisor of n
-        while n % factor == 0:
-            # If it divides evenly, add the factor to operations
-            operations += factor
-            # Divide n by the factor to move to the next part
-            n //= factor
-        # Increment the factor to check the next possible divisor
-        factor += 1
+        while n % divisor == 0:
+            operations += divisor
+            n //= divisor
+        divisor += 1
 
     return operations
